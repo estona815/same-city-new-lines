@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rebuild Hamamatsu’s December 2023 population on its January 2024 boundaries and check the effect of seven towns.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Same City, New Lines · Hamamatsu</title>
+<style>
+:root{--paper:#f8f7f1;--ink:#142f34;--sub:#485e60;--jade:#006851;--ember:#ac420e;--line:#c7d1c9;--sand:#ffe6c9;--cool:#e1efe7}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1270px;margin:auto;padding:0 5%}a{color:var(--jade);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}p,h1,h2,h3{margin:0}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a34509;outline-offset:3px}
+header,nav,.bar,.group,.row,.dl,footer,.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header,.bar,footer,.row{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--ink)}nav a{font-size:14px}nav{gap:26px}.mono,small,.tag{font:600 11px/1.5 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:1.1px}.brand{display:flex;align-items:center;gap:11px}.brand svg{width:36px;height:28px}.story{display:grid;align-items:end;grid-template-columns:1fr 285px;gap:32px;padding:37px 0 29px}h1,h2,.result{font:500 clamp(42px,5.5vw,80px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.055em}h1 em{color:var(--jade);white-space:nowrap}h2{font-size:clamp(30px,3.1vw,46px)}.story p{margin-top:14px;max-width:720px;font-size:18px;line-height:1.48}.aside{border-left:2px solid var(--jade);padding-left:18px;font-size:15px;color:var(--sub);line-height:1.7}.aside b{display:block;margin-bottom:7px;color:var(--jade)}
+.bar{border-block:1px solid var(--line);padding:13px 0}.group{gap:4px}.group span{margin-right:10px}.group button,.dl button{padding:9px 15px;border:1px solid transparent;font-size:14px;font-weight:600;background:none;border-radius:5px}.group button[aria-pressed=true]{background:var(--ink);color:white}.group button:hover:not([aria-pressed=true]),.dl button:hover{background:var(--cool)}.group button:not([aria-pressed=true]){border-color:var(--line)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:30px;margin:28px 0}figure{min-width:0;margin:0;align-self:center}.row{color:var(--sub)}#plot svg{display:block;width:100%;height:auto;margin:12px 0}.legend{gap:10px;color:var(--sub);font-size:14px}.legend i{background:repeating-linear-gradient(125deg,#e67537 0 4px,#f99b59 4px 7px);width:23px;height:12px;border-radius:2px}.legend b{color:var(--ember)}.legend a{margin-left:auto}.panel{background:var(--ink);color:#fffcf3;padding:24px;border-radius:10px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.panel .mono{color:#c6e5dc}.result{font-size:64px;letter-spacing:-.04em;line-height:1.24}.panel p{font-size:14px;line-height:1.55}.panel hr{border:0;border-top:1px solid #517074;margin:18px 0}.panel b{display:block;font-size:18px;margin-bottom:3px;color:#94e6c9}.panel .wrong{color:#ffba88}.panel .eq{font:14px/1.6 monospace;color:#def3eb}.panel #check{margin-top:13px}
+section{padding:32px 0 38px;border-top:1px solid var(--ink)}section>p{max-width:760px;margin-top:12px;color:var(--sub)}table{border-collapse:collapse;width:100%;text-align:right;margin-top:17px}td,th{padding:12px 12px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600}thead th{font-size:13px;color:var(--sub);vertical-align:bottom}tbody tr:first-child.focus{background:var(--cool)}body[data-join=whole] tr.focus{background:var(--sand)}tfoot{font-weight:700}td small,th small{font-size:11px;letter-spacing:0;color:var(--sub)}.note{font-size:14px;margin-top:16px}h3{font-size:18px}details{margin:18px 0 0}summary{color:var(--jade);cursor:pointer;font-weight:600}.sources{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin-top:24px}ul{list-style:none;margin:0;padding:0}li{padding:9px 0;border-bottom:1px solid var(--line)}.dl{gap:8px;margin:20px 0}.dl button{border:1px solid var(--jade);color:var(--jade);padding:10px 16px}footer{font-size:13px;color:var(--sub);border-top:1px solid var(--line);padding:20px 0 38px}footer p{max-width:790px}
+@media(max-width:960px){.story{grid-template-columns:1fr}.aside{display:none}.lab{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}.panel hr{display:none}.result{font-size:54px}.sources{grid-template-columns:1fr}}
+@media(max-width:610px){header{padding:14px 0}.brand{gap:7px}.brand svg{width:27px}nav{gap:12px}nav a{font-size:12px}.mono,small{font-size:10px;letter-spacing:.5px}.story{padding:24px 0 19px}h1{font-size:clamp(38px,10.6vw,61px)}h1 em{display:block}.story p{font-size:16px}.bar{gap:8px}.group{width:100%}.group span{width:55px;margin:0}.group button{font-size:13px;padding:8px 5px;flex:1}.lab{margin:20px 0;gap:19px}.panel{padding:15px;grid-template-columns:1fr;gap:11px}.panel b{font-size:16px}.panel #check{margin-top:8px}.panel p{font-size:13px}.result{font-size:47px}.legend{font-size:13px;gap:5px}.legend a{width:100%}td,th{padding:10px 3px;font-size:13px}thead th{font-size:11px}td small,th small{display:block}section{padding:26px 0}section>p{font-size:15px}.dl button{padding:9px}.sources{font-size:14px}}
+@media(max-width:380px){.group span,nav a:not(:last-child){display:none}.towns td,.towns th{font-size:11px}main{padding:0 3.5%}}
+
+@media(max-width:480px){
+ .comparison,.comparison tbody,.comparison tfoot{display:block}
+ .comparison thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .comparison tr{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'ward jan' 'whole split' 'dc ds';padding:10px 12px;gap:8px;border-bottom:1px solid var(--line)}
+ .comparison tr>*{border:0;padding:0;font-size:16px;text-align:left}
+ .comparison td::before{display:block;font-size:11px;color:var(--sub);font-weight:500}
+ .comparison th{grid-area:ward;align-self:center}
+ .comparison th small{display:inline}
+ .comparison td:nth-child(2){grid-area:whole}
+ .comparison td:nth-child(3){grid-area:split}
+ .comparison td:nth-child(4){grid-area:jan}
+ .comparison td:nth-child(5){grid-area:dc}
+ .comparison td:nth-child(6){grid-area:ds}
+ .comparison td:nth-child(2)::before{content:"Dec · Ward only"}
+ .comparison td:nth-child(3)::before{content:"Dec · Split"}
+ .comparison td:nth-child(4)::before{content:"Jan · Published"}
+ .comparison td:nth-child(5)::before{content:"Change · Ward only"}
+ .comparison td:nth-child(6)::before{content:"Change · Split"}
+ .towns th,.towns td{padding:9px 1px;font-size:12px}
+ .towns thead th{font-size:10px}
+ .towns th:first-child{white-space:nowrap}
+ #edges table :is(th,td){font-size:12px}
+ .story{padding:19px 0 17px}
+ .story p{font-size:15px}
+ .legend a{margin-top:6px}
+ .mobileRead{display:block;margin-top:11px;font-size:15px;background:var(--cool);padding:7px 12px}
+ [data-join="whole"] .mobileRead{background:var(--sand)}
+}
+@media(min-width:481px){.mobileRead{display:none}}
+@media print{body{background:white}nav,.dl{display:none}section,.panel,table{break-inside:avoid}.panel,.panel .mono,.panel .eq,.panel b{color:var(--ink);background:none}*{print-color-adjust:exact}}
+</style></head>
+<body data-join="split"><main id="top">
+<header><div class="brand mono"><svg viewBox="0 0 38 30" aria-hidden="true"><path fill="none" stroke="#006851" stroke-width="5" d="M0 4C24 4 14 15 38 15M0 26C24 26 14 15 38 15"/><path fill="none" stroke="#e67537" stroke-width="4" d="M0 15C20 15 18 4 38 4"/></svg>Hamamatsu · JP</div>
+<nav aria-label="Page"><a href="#audit">Compare wards</a><a href="#towns">Seven towns</a><a href="#sources">Sources</a></nav></header>
+<div class="story"><div><h1>Same City, <em>New Lines</em></h1>
+<p id="intro">Did Chuo gain 35,141 residents or lose 355? Both calculations match the city total. Try changing how one former ward is counted.</p></div>
+<div class="aside" lang="ja"><b>浜松市 ｜ 2024年1月1日 区再編</b>旧北区の三方原地区をどの区に集計するかで、中央区の増減が逆転します。市全体の合計は変わりません。</div></div>
+<noscript>Enable JavaScript to calculate the bridge. Source links are listed below.</noscript>
+<div class="bar">
+<div class="group" role="group" aria-label="Count by"><span class="mono">Unit</span><button data-m="0" aria-pressed="true">Residents</button><button data-m="1" aria-pressed="false">Households</button></div>
+<div class="group" role="group" aria-label="Allocate former Kita"><span class="mono">Kita</span><button data-j="whole" aria-pressed="false">Ward only</button><button data-j="split" aria-pressed="true">Seven-town split</button></div>
+</div>
+<div class="mobileRead" id="mobile"></div><div class="lab">
+<figure><div class="row mono"><span>Dec 1, 2023 · Original</span><span>Dec 1 · Recast</span></div><div id="plot"></div>
+<figcaption class="legend"><i></i><b id="stripe"></b><span>in seven towns</span><a href="#towns">Trace the rows ↓</a></figcaption>
+</figure>
+<aside class="panel" aria-live="polite" aria-atomic="true">
+<div><div class="mono">Chuo · Dec 1 to Jan 1</div><div class="result" id="delta"></div><p class="eq" id="eq"></p><p id="unit"></p></div>
+<div><hr><b id="test"></b><p id="why"></p><b id="check"></b><p id="city"></p></div></aside>
+</div>
+<section id="audit"><h2>One city, two answers</h2>
+<p>Hamamatsu reorganized seven wards into three on 1 January 2024. The ribbons show how to count the <strong>same December snapshot</strong> inside the new boundaries. Their widths encode counts. Nobody needs to move for a record to change wards.</p>
+<table class="comparison" aria-label="December baseline under each method compared with January">
+<thead><tr><th>New ward</th><th>Dec<br>Ward only</th><th>Dec<br>Split</th><th>Jan<br>Published</th><th>Change<br>Ward only</th><th>Change<br>Split</th></tr></thead>
+<tbody id="auditRows"></tbody><tfoot id="auditTotal"></tfoot></table>
+<p class="note" id="insight"></p>
+<details id="edges"><summary>Inspect the selected allocation by ward code</summary>
+<table aria-label="Selected December bridge"><thead><tr><th>From</th><th>Part</th><th>To</th><th id="amount">Residents</th></tr></thead><tbody id="edgeRows"></tbody></table>
+<p class="note">Tenryu kept its name and boundaries, but its code changed from 22137 to 22140. Matching codes across dates would drop the entire ward.</p></details>
+</section>
+<section id="towns"><h2>The seven towns of <span lang="ja">三方原</span></h2>
+<p>The Mikatahara district of former Kita belongs to Chuo. The rest of Kita belongs to Hamana. Add the seven town rows from the December report before comparing with January. The January rows below are a separate cross-check.</p>
+<table class="towns" aria-label="Seven town observations"><thead><tr><th>Town</th><th>Dec<br>Residents</th><th>Jan<br>Residents</th><th>Dec<br>Households</th><th>Jan<br>Households</th></tr></thead><tbody id="townRows"></tbody><tfoot id="townSum"></tfoot></table>
+<p class="note">The figures are counts at two dates. They cannot identify individual moves or explain why a count changed. Use <a id="oldRows" href="#sources">December p. 7</a> and <a id="newRows" href="#sources">January p. 5</a> to check each row.</p>
+</section>
+<section id="sources"><h2>Take the audit with you</h2>
+<p>Download both methods and both units together. The CSV labels the ward-only scenario as a hypothetical shortcut. The linked data file traces each split-based December allocation to its source table and boundary rule.</p>
+<div class="dl"><button id="csv">↓ Comparison CSV</button><button id="linked">↓ Bridge JSON-LD</button></div>
+<div class="sources"><div><h3>Hamamatsu City · Population</h3><ul id="tables"></ul></div><div><h3>Boundary records · City and e-Stat</h3><ul id="rules"></ul></div></div>
+<p class="note">Source figures from Hamamatsu City, with municipal changes recorded by <a href="https://www.e-stat.go.jp/terms-of-use">e-Stat</a>. Calculations and translations are independent. The ward-only assignment is an intentionally flawed example. It makes no claim about errors in the published records.</p>
+</section>
+<footer><p>Commissioned by estona815. OpenAI Codex produced the analysis, code, copy and checks. Only external source links need a connection.</p><a href="README.md">Method &amp; rights</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script id="source-data" type="application/json">{"old":[["22131","Naka","中区",234927,116000],["22132","Higashi","東区",129218,57459],["22133","Nishi","西区",107200,45744],["22134","Minami","南区",101159,45645],["22135","Kita","北区",91674,38843],["22136","Hamakita","浜北区",99749,39758],["22137","Tenryu","天竜区",25551,11893]],"current":[["22138","Chuo","中央区",607645,280108],["22139","Hamana","浜名区",155846,63299],["22140","Tenryu","天竜区",25494,11876]],"towns":[["初生町",12285,5373,12273,5364],["根洗町",2938,1424,2938,1424],["三方原町",13954,5733,13964,5742],["東三方町",2080,953,2087,957],["豊岡町",1820,709,1819,709],["大原町",805,390,800,385],["三幸町",1614,737,1611,734]],"city":[[789478,355342],[788985,355283]],"sources":{"east":"https://www.e-stat.go.jp/municipalities/cities/absorption-separation-of-municipalities/22135","guide":"https://www.city.hamamatsu.shizuoka.jp/ksh/guidebook/guidebook/1change-01.html","add":"https://www.city.hamamatsu.shizuoka.jp/ksh/guidebook/guidebook/1change-02.html","old":"https://www.city.hamamatsu.shizuoka.jp/documents/89116/setaisu-jinkousu_area_r05-12.pdf","cur":"https://www.city.hamamatsu.shizuoka.jp/documents/89116/setaisu-jinkousu_area_r06-01.pdf","index":"https://www.city.hamamatsu.shizuoka.jp/gyousei/library/1_jinkou-setai/005_kubetsu.html","ten":"https://www.e-stat.go.jp/municipalities/cities/absorption-separation-of-municipalities/22137"}}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('source-data').textContent);
+const {old,current,towns,city,sources:S}=data;
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const sum=(arr,f)=>arr.reduce((s,x)=>s+f(x),0);
+const district=m=>sum(towns,t=>t[1+m]);
+const words=['residents','households'];
+let m=0, method='split';
+function bridge(u,join){
+ const part=district(u);
+ return old.flatMap((ward,i)=>{
+   const n=ward[3+u];
+   if(i===4) return [[i,join==='split'?0:1,part,'Mikatahara'],[i,1,n-part,'Remainder']];
+   return [[i,i<4?0:i-4,n,'Full ward']];
+ });
+}
+function baseline(edges){
+ return current.map((_,i)=>sum(edges,e=>e[1]===i?e[2]:0));
+}
+function report(u,join){
+ const edges=bridge(u,join),dec=baseline(edges),jan=current.map(w=>w[3+u]);
+ return {edges,dec,jan,delta:jan.map((n,i)=>n-dec[i])};
+}
+function verify(){
+ if(towns.length!==7||new Set(towns.map(t=>t[0])).size!==7)throw Error('Town coverage');
+ if(old.concat(current).some((r,i)=>r[0]!==String(22131+i)))throw Error('Ward code order');
+ if(towns.map(t=>t[0]).sort().join('|')!==['三方原町','初生町','大原町','三幸町','東三方町','根洗町','豊岡町'].sort().join('|'))throw Error('Town identity');
+ if([...old,...current].some(r=>r.slice(3).some(x=>!Number.isSafeInteger(x)||x<0))||towns.some(t=>t.slice(1).some(x=>!Number.isSafeInteger(x)||x<0)))throw Error('Invalid count');
+ for(const u of [0,1]){
+  for(const [k,rows] of [old,current].entries()){
+   if(sum(rows,r=>r[3+u])!==city[k][u])throw Error('City checksum');
+   if(sum(towns,t=>t[1+u+2*k])!==[[35496,15319],[35492,15315]][k][u])throw Error('District checksum');
+  }
+  for(const join of ['whole','split']){
+   const {edges,dec}=report(u,join);
+   if(sum(dec,x=>x)!==city[0][u]||edges.some(e=>e[2]<0))throw Error('Conservation');
+   old.forEach((r,i)=>{if(sum(edges,e=>e[0]===i?e[2]:0)!==r[3+u])throw Error('Ward allocation')});
+  }
+ }
+}
+
+function plot(r){
+ const frame=el('plot'),W=Math.max(288,Math.round(frame.clientWidth)),mini=W<490;
+ const H=mini?356:346,space=mini?78:112,left=space,right=W-space,bw=6;
+ const gap=mini?18:15,scale=(H-30-gap*6)/city[0][m],palette=['#208775','#5574a0','#857567'];
+ const size=mini?12:14;
+ const label=(row,val,x,y,side)=>'<text x="'+x+'" y="'+(y-3)+'" text-anchor="'+side+'" font-weight="600" fill="#142f34" font-size="'+size+'">'+row[1]+'<tspan x="'+x+'" dy="'+(size+1)+'" font-weight="400" fill="#485e60" font-size="'+(size-1)+'">'+fmt(val)+'</tspan></text>';
+ let out='<svg role="img" aria-labelledby="plot-title" viewBox="0 0 '+W+' '+H+'"><title id="plot-title">December '+words[m]+' on new boundaries. Mikatahara assigned to '+current[r.edges[4][1]][1]+'. See the ward code table for values.</title><defs><pattern id="hot" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="7" height="7" fill="#ed8949"/><rect width="3" height="7" fill="#c4521a"/></pattern></defs>';
+ let layers='',a=[],b=[],y=13;
+ old.forEach((w,i)=>{
+  const v=w[3+m],h=v*scale;
+  a.push(y);
+  layers+=label(w,v,0,Math.max(14,Math.min(H-14,y+h/2)),'start')+'<rect x="'+(left-bw)+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+(i===4?'#b64814':palette[i<4?0:i-4])+'"/>';
+  y+=h+gap;
+ });
+ y=13;
+ r.dec.forEach((v,i)=>{
+  const h=v*scale;
+  b.push(y);
+  layers+=label(current[i],v,W-1,Math.min(y+h/2,H-14),'end')+'<rect x="'+right+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+palette[i]+'"/>';
+  y+=h+gap*3;
+ });
+ const x1=left+(right-left)*.45,x2=right-(right-left)*.45;
+ for(const [i,j,n,part] of r.edges){
+  const h=n*scale,hi=part==='Mikatahara',fill=hi?'url(#hot)':palette[j],opacity=hi?1:i%2?.56:.36;
+  const d=['M',left,a[i],'C',x1,a[i],x2,b[j],right,b[j],'v',h,'C',x2,b[j]+h,x1,a[i]+h,left,a[i]+h,'Z'].join(' ');
+  out+='<path d="'+d+'" fill="'+fill+'" fill-opacity="'+opacity+'"><title>'+old[i][1]+' → '+current[j][1]+' · '+part+' · '+fmt(n)+'</title></path>';
+  a[i]+=h;b[j]+=h;
+ }
+ frame.innerHTML=out+layers+'</svg>';
+}
+function tr(name,items,focus=false){
+ return '<tr'+(focus?' class="focus"':'')+'><th scope="row">'+name+'</th>'+items.map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+}
+function render(){
+ const whole=report(m,'whole'),split=report(m,'split'),ok=method==='split',r=ok?split:whole;
+ const unit=words[m],part=district(m),base=city[0][m],jan=city[1][m];
+ document.body.dataset.join=method;
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.m)===m));
+ document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===method));
+ el('intro').textContent='Did Chuo gain '+fmt(whole.delta[0])+' '+unit+' or lose '+fmt(-split.delta[0])+'? Both calculations match the city total. Try changing how one former ward is counted.';
+ el('delta').textContent=signed(r.delta[0]);
+ el('mobile').textContent='Chuo  '+signed(r.delta[0])+' '+unit+(ok?' · Correct split':' · Wrong boundary');
+ el('eq').textContent=fmt(r.jan[0])+' − '+fmt(r.dec[0]);
+ el('unit').textContent=unit+' · '+(ok?'comparable boundaries':'hypothetical error');
+ el('stripe').textContent=fmt(part)+' '+unit;
+ el('test').textContent=ok?'✓ Boundary matches':'× Boundary mismatch';
+ el('test').className=ok?'':'wrong';
+ el('why').textContent=ok?'The orange band goes to Chuo. The remaining '+fmt(old[4][3+m]-part)+' go to Hamana.':'All of Kita goes to Hamana. Chuo’s December baseline is short by '+fmt(part)+'.';
+ el('check').textContent='✓ City total matches';
+ el('city').textContent='December adds up to '+fmt(base)+' '+unit+' under either method.';
+ el('auditRows').innerHTML=current.map((w,i)=>tr(w[1]+' <small>'+w[2]+'</small>',[fmt(whole.dec[i]),fmt(split.dec[i]),fmt(r.jan[i]),signed(whole.delta[i]),signed(split.delta[i])],i===0)).join('');
+ el('auditTotal').innerHTML=tr('City',[fmt(base),fmt(base),fmt(jan),signed(jan-base),signed(jan-base)]);
+ el('insight').textContent='The ward-only shortcut overstates Chuo’s change by '+fmt(part)+' '+unit+' and understates Hamana’s by exactly the same amount. The two errors cancel at city level.';
+ el('amount').textContent=unit;
+ el('edgeRows').innerHTML=r.edges.map(([i,j,n,k])=>tr(old[i][1]+' <small>'+old[i][0]+'</small>',[k,current[j][1]+' <small>'+current[j][0]+'</small>',fmt(n)])).join('');
+ plot(r);
+}
+function csv(){
+ const rows=[['scenario','unit','ward_2024','name','dec_2023_recast','jan_2024','change','dec_source','jan_source','boundary']];
+ for(const u of [0,1])for(const j of ['whole','split']){
+  const a=report(u,j);
+  current.forEach((w,i)=>rows.push([j==='whole'?'hypothetical_shortcut':'town_split',words[u],w[0],w[1],a.dec[i],a.jan[i],a.delta[i],S.old,S.cur,S.guide]));
+ }
+ return rows.map(r=>r.join(',')).join('\r\n')+'\r\n';
+}
+function linked(){
+ const root='urn:hamamatsu:ward-bridge:2023-12-01:';
+ const records=bridge(0,'split').map(([i,j,n,part],k)=>({
+  '@id':root+'flow:'+k,'@type':'schema:Observation',from:S.east.slice(0,-5)+old[i][0],
+  to:S.east.slice(0,-5)+current[j][0],part,residents:n,households:bridge(1,'split')[k][2],
+  sources:[S.old+'#page=1',S.guide,...(i===4?[S.old+'#page=7',S.east]:i===6?[S.ten]:[])],
+  ...(part==='Mikatahara'?{town:towns.map((t,index)=>({'@id':root+'town:'+index,'schema:name':t[0],residents:t[1],households:t[2],sources:[S.old+'#page=7',S.east]}))}:{})
+ }));
+ return {'@context':{'@vocab':'urn:hamamatsu:ward-bridge:v1:',schema:'https://schema.org/',from:{'@type':'@id'},to:{'@type':'@id'},sources:{'@id':'http://www.w3.org/ns/prov#wasDerivedFrom','@type':'@id'}},
+ '@id':root+'data','@type':'schema:Dataset','schema:name':'Hamamatsu, 1 December 2023 on 1 January 2024 boundaries','schema:temporalCoverage':'2023-12-01','schema:hasPart':records};
+}
+function download(name,content,type){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function init(){
+ verify();
+ el('townRows').innerHTML=towns.map(t=>tr(t[0],[1,3,2,4].map(i=>fmt(t[i])))).join('');
+ el('townSum').innerHTML=tr('Total',[1,3,2,4].map(i=>fmt(sum(towns,t=>t[i]))));
+ el('oldRows').href=S.old+'#page=7';el('newRows').href=S.cur+'#page=5';
+ function link(url,name){return '<li><a href="'+url+'">'+name+' ↗</a></li>'}
+ el('tables').innerHTML=link(S.old,'1 Dec 2023 · pp. 1, 7 · PDF')+link(S.cur,'1 Jan 2024 · pp. 1, 5 · PDF')+link(S.index,'Population and household series');
+ el('rules').innerHTML=link(S.guide,'City guide to the new wards')+link('https://www.city.hamamatsu.shizuoka.jp/documents/156301/01cover.pdf','Seven town names in English · PDF')+link(S.east,'22135 · Kita and its successors')+link(S.ten,'22137 · Tenryu code change');
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=Number(b.dataset.m);render()});
+ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{method=b.dataset.j;render()});
+ el('csv').onclick=()=>download('hamamatsu-comparison.csv',csv(),'text/csv');
+ el('linked').onclick=()=>download('hamamatsu-bridge.jsonld',JSON.stringify(linked(),null,2),'application/ld+json');
+ render();
+ window.addEventListener('resize',()=>plot(report(m,method)));
+}
+try{init()}catch(error){el('plot').textContent='Source check failed. Calculations unavailable.';throw error}
+</script></body></html>
